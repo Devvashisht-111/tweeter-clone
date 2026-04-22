@@ -1,0 +1,9 @@
+<div class="media-preview">
+
+    <img *ngIf="type === 'image'" [src]="url" class="preview-img" alt="Media" />
+
+    <video *ngIf="type === 'video'" [src]="url" class="preview-video" controls>
+      <track kind="captions" label="Captions" />
+    </video>
+
+</div>

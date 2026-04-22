@@ -1,0 +1,323 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
+
+/* ── CSS Variables ───────────────────────────── */
+
+:root {
+
+  --bg-primary: #ffffff;
+
+  --bg-secondary: #f7f9fa;
+
+  --bg-hover: #f0f3f4;
+
+  --bg-card: #ffffff;
+
+  --text-primary: #0f1419;
+
+  --text-secondary: #536471;
+
+  --text-muted: #8b98a5;
+
+  --border-color: #eff3f4;
+
+  --accent-blue: #1d9bf0;
+
+  --accent-blue-hover: #1a8cd8;
+
+  --accent-red: #f4212e;
+
+  --accent-green: #00ba7c;
+
+  --font-body: 'DM Sans', sans-serif;
+
+  --transition: 0.2s ease;
+
+}
+
+/* ── Dark Theme ──────────────────────────────── */
+
+[data-theme='dark'] {
+
+  --bg-primary: #15202b;
+
+  --bg-secondary: #1e2732;
+
+  --bg-hover: #1e2732;
+
+  --bg-card: #1e2732;
+
+  --text-primary: #e7e9ea;
+
+  --text-secondary: #8b98a5;
+
+  --text-muted: #555d66;
+
+  --border-color: #38444d;
+
+}
+
+/* ── Reset ───────────────────────────────────── */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+
+  font-family: var(--font-body);
+
+  background-color: var(--bg-primary);
+
+  color: var(--text-primary);
+
+  line-height: 1.5;
+
+  transition: background-color var(--transition), color var(--transition);
+
+}
+
+a { color: var(--accent-blue); text-decoration: none; }
+
+a:hover { color: var(--accent-blue-hover); }
+
+/* ── Scrollbar ───────────────────────────────── */
+
+::-webkit-scrollbar { width: 4px; }
+
+::-webkit-scrollbar-track { background: transparent; }
+
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 99px; }
+
+/* ── Animations ──────────────────────────────── */
+
+@keyframes fadeIn {
+
+  from { opacity: 0; transform: translateY(8px); }
+
+  to   { opacity: 1; transform: translateY(0); }
+
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes shimmer {
+
+  0%   { background-position: 200% 0; }
+
+  100% { background-position: -200% 0; }
+
+}
+
+/* ── Skeleton ────────────────────────────────── */
+
+.skeleton {
+
+  background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-hover) 50%, var(--bg-secondary) 75%);
+
+  background-size: 200% 100%;
+
+  animation: shimmer 1.4s infinite;
+
+  border-radius: 4px;
+
+  display: block;
+
+}
+
+/* ── Utilities ───────────────────────────────── */
+
+.fade-in { animation: fadeIn 0.3s ease forwards; }
+
+.cursor-pointer { cursor: pointer; }
+
+/* ── Dark Theme Force Overrides ──────────────── */
+
+[data-theme='dark'] body {
+
+  background-color: var(--bg-primary);
+
+  color: var(--text-primary);
+
+}
+
+[data-theme='dark'] .layout-root,
+
+[data-theme='dark'] .sidebar,
+
+[data-theme='dark'] .home-header,
+
+[data-theme='dark'] .mobile-navbar,
+
+[data-theme='dark'] .tweet-card,
+
+[data-theme='dark'] .tweet-item,
+
+[data-theme='dark'] .composer-strip,
+
+[data-theme='dark'] .card,
+
+[data-theme='dark'] .feed-column,
+
+[data-theme='dark'] .detail-header,
+
+[data-theme='dark'] .list-header,
+
+[data-theme='dark'] .search-header,
+
+[data-theme='dark'] .profile-page,
+
+[data-theme='dark'] .edit-profile,
+
+[data-theme='dark'] .followers-list,
+
+[data-theme='dark'] .following-list,
+
+[data-theme='dark'] .tweet-detail,
+
+[data-theme='dark'] .search-users,
+
+[data-theme='dark'] .search-tweets,
+
+[data-theme='dark'] .gallery-header {
+
+  background-color: var(--bg-primary) !important;
+
+}
+
+[data-theme='dark'] .tweet-item:hover,
+
+[data-theme='dark'] .tweet-card:hover,
+
+[data-theme='dark'] .user-row:hover,
+
+[data-theme='dark'] .nav-link:hover,
+
+[data-theme='dark'] .tab-btn:hover,
+
+[data-theme='dark'] .composer-strip:hover {
+
+  background-color: var(--bg-hover) !important;
+
+}
+
+[data-theme='dark'] .user-name,
+
+[data-theme='dark'] .tweet-text,
+
+[data-theme='dark'] h1,
+
+[data-theme='dark'] h2,
+
+[data-theme='dark'] h3,
+
+[data-theme='dark'] h4,
+
+[data-theme='dark'] h5,
+
+[data-theme='dark'] h6,
+
+[data-theme='dark'] p,
+
+[data-theme='dark'] span,
+
+[data-theme='dark'] label,
+
+[data-theme='dark'] .nav-link,
+
+[data-theme='dark'] .nav-label {
+
+  color: var(--text-primary) !important;
+
+}
+
+[data-theme='dark'] .user-handle,
+
+[data-theme='dark'] .tweet-time,
+
+[data-theme='dark'] .text-muted,
+
+[data-theme='dark'] .user-bio {
+
+  color: var(--text-secondary) !important;
+
+}
+
+[data-theme='dark'] .border-bottom,
+
+[data-theme='dark'] .tweet-item,
+
+[data-theme='dark'] .tweet-card,
+
+[data-theme='dark'] .user-row,
+
+[data-theme='dark'] .home-header,
+
+[data-theme='dark'] .sidebar {
+
+  border-color: var(--border-color) !important;
+
+}
+
+[data-theme='dark'] .form-control {
+
+  background-color: var(--bg-secondary) !important;
+
+  color: var(--text-primary) !important;
+
+  border-color: var(--border-color) !important;
+
+}
+
+[data-theme='dark'] .form-control::placeholder {
+
+  color: var(--text-muted) !important;
+
+}
+
+[data-theme='dark'] .btn-outline-secondary {
+
+  color: var(--text-primary) !important;
+
+  border-color: var(--border-color) !important;
+
+  background-color: var(--bg-secondary) !important;
+
+}
+
+[data-theme='dark'] .input-group-text {
+
+  background-color: var(--bg-secondary) !important;
+
+  color: var(--text-primary) !important;
+
+  border-color: var(--border-color) !important;
+
+}
+
+[data-theme='dark'] .card {
+
+  background-color: var(--bg-card) !important;
+
+  border-color: var(--border-color) !important;
+
+}
+
+[data-theme='dark'] .btn-primary,
+
+[data-theme='dark'] .tweet-btn,
+
+[data-theme='dark'] .follow-btn {
+
+  color: #ffffff !important;
+
+}
+
+[data-theme='dark'] .tab-btn.active::after {
+
+  background-color: var(--accent-blue) !important;
+
+}
+
+[data-theme='dark'] hr {
+
+  border-color: var(--border-color) !important;
+
+}

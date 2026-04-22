@@ -1,0 +1,31 @@
+<div class="search-users">
+    <div *ngIf="isLoading" class="p-3">
+        <div class="skeleton-user" *ngFor="let i of [1,2,3]">
+            <div class="skeleton" style="width:44px;height:44px;border-radius:50%;flex-shrink:0;"></div>
+            <div class="flex-1 w-100">
+                <div class="skeleton mb-2" style="width:120px;height:14px;border-radius:4px;"></div>
+                <div class="skeleton" style="width:80px;height:12px;border-radius:4px;"></div>
+            </div>
+        </div>
+    </div>
+    <div *ngIf="!isLoading && query && users.length === 0" class="empty-state">No users found for "{{ query }}"</div>
+    <div *ngIf="!isLoading && !query" class="empty-state">Search for people on Twitter</div>
+    <button class="user-row" *ngFor="let user of users" (click)="goToProfile(user.id)" type="button">
+        <img *ngIf="user.profilePictureUrl" [src]="user.profilePictureUrl" class="avatar-placeholder"
+            style="object-fit:cover;" alt="avatar" />
+
+        <div *ngIf="!user.profilePictureUrl" class="avatar-placeholder">{{ getInitials(user) }}</div>
+
+
+
+        <div class="user-info">
+            <p class="user-name mb-0">{{ user.firstName }} {{ user.lastName }}</p>
+            <p class="user-handle mb-0" *ngIf="user.username">@{{ user.username }}</p>
+            <p *ngIf="user.bio" class="user-bio mb-0">{{ user.bio }}</p>
+        </div>
+        <button class="follow-btn" [class.following]="user.isFollowing"
+            (click)="$event.stopPropagation(); user.isFollowing ? onUnfollow(user.id) : onFollow(user.id)">
+            {{ user.isFollowing ? 'Following' : 'Follow' }}
+        </button>
+    </button>
+</div>

@@ -1,0 +1,14 @@
+<div class="home-page">
+  <!-- Header -->
+  <div class="home-header">
+    <h6 class="fw-bold mb-0">Home</h6>
+    <div class="home-tabs">
+      <button class="tab-btn" [class.active]="activeTab === 'for-you'" (click)="setTab('for-you')">For you</button>
+      <button class="tab-btn" [class.active]="activeTab === 'following'" (click)="setTab('following')">Following</button>
+    </div>
+  </div>
+
+  <!-- Feed (timeline includes its own composer) -->
+  <app-timeline *ngIf="activeTab === 'for-you'" [feedType]="'for-you'"></app-timeline>
+  <app-timeline *ngIf="activeTab === 'following'" [feedType]="'following'"></app-timeline>
+</div>

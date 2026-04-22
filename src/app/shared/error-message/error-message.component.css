@@ -1,0 +1,27 @@
+.error-wrap {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.error-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.error-text {
+    color: #536471;
+    font-size: 0.95rem;
+}
+
+.retry-btn {
+    background: none;
+    border: 1px solid #cfd9de;
+    border-radius: 9999px;
+    padding: 0.4rem 1rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.retry-btn:hover {
+    background-color: #f0f3f4;
+}

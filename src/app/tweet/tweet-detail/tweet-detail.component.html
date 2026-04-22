@@ -1,0 +1,125 @@
+<div class="tweet-detail">
+  <div class="detail-header">
+    <button class="back-btn" (click)="goBack()">← Back</button>
+    <h6 class="fw-bold mb-0">Tweet</h6>
+  </div>
+
+  <div *ngIf="isLoading" class="p-3">
+    <div class="d-flex gap-3">
+      <div class="skeleton" style="width:44px;height:44px;border-radius:50%;flex-shrink:0;"></div>
+      <div class="flex-1 w-100">
+        <div class="skeleton mb-2" style="width:140px;height:14px;border-radius:4px;"></div>
+        <div class="skeleton mb-1" style="width:100%;height:14px;border-radius:4px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && tweet">
+    <div class="detail-user p-3">
+      <div class="d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-3">
+          <img *ngIf="tweet.profilePictureUrl" [src]="tweet.profilePictureUrl" class="avatar-placeholder"
+            style="object-fit:cover; border-radius: 50%;" alt="avatar" />
+
+          <div *ngIf="!tweet.profilePictureUrl" class="avatar-placeholder">
+            {{tweet.firstName?tweet.firstName[0].toUpperCase():
+            'U'}}</div>
+          <div>
+            <p class="fw-bold mb-0">{{ tweet.firstName || ('User #' + tweet.userId) }}</p>
+            <p class="text-muted mb-0 small" *ngIf="tweet.username">@{{ tweet.username }}</p>
+          </div>
+        </div>
+        <div *ngIf="isOwner && !isEditing" class="d-flex gap-2">
+          <button class="action-btn" (click)="startEdit()">✏️ Edit</button>
+          <button class="action-btn danger" (click)="deleteTweet()">🗑️ Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Normal view -->
+    <div *ngIf="!isEditing" class="detail-content px-3 py-2">
+      <p class="tweet-text">{{ tweet.content }}</p>
+      <p class="text-muted small">{{ tweet.createdAt | date:'h:mm a · MMM d, y' }}</p>
+      <div *ngIf="tweet.mediaUrls && tweet.mediaUrls.length > 0" class="tweet-media">
+
+        <ng-container *ngFor="let url of tweet.mediaUrls">
+
+          <img *ngIf="!url.endsWith('.mp4')" [src]="url" class="tweet-media-img" alt="media" />
+
+          <video *ngIf="url.endsWith('.mp4')" [src]="url" class="tweet-media-img" controls>
+          <track kind="captions" label="Captions" />
+        </video>
+
+        </ng-container>
+
+      </div>
+    </div>
+
+    <!-- Edit mode -->
+    <div *ngIf="isEditing" class="detail-content px-3 py-2">
+      <textarea class="edit-input w-100" [(ngModel)]="editContent" rows="4" maxlength="280"></textarea>
+      <div class="d-flex justify-content-between align-items-center mt-2">
+        <span [class.text-danger]="editContent.length > 260">{{ 280 - editContent.length }}</span>
+        <div class="d-flex gap-2">
+          <button class="action-btn" (click)="cancelEdit()">Cancel</button>
+          <button class="tweet-save-btn" (click)="saveEdit()"
+            [disabled]="!editContent.trim() || editContent.length > 280">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-stats px-3 py-2">
+      <span><strong>{{ likeCount }}</strong> Likes</span>
+      <span><strong>{{ dislikeCount }}</strong> Dislikes</span>
+      <span><strong>{{ comments.length }}</strong> Replies</span>
+    </div>
+
+    <div class="detail-actions px-3 py-2">
+      <button class="action-btn" [class.active-like]="isLiked" (click)="likeToggle()">👍 {{ isLiked ? 'Liked' : 'Like'
+        }}</button>
+      <button class="action-btn" [class.active-dislike]="isDisliked" (click)="dislikeToggle()">👎 {{ isDisliked ?
+        'Disliked' : 'Dislike' }}</button>
+    </div>
+
+    <div class="reply-composer px-3 py-2">
+      <div class="reply-composer-inner">
+        <div class="avatar-placeholder small-avatar">U</div>
+        <div class="reply-input-wrap">
+          <textarea class="reply-input" placeholder="Tweet your reply..." [(ngModel)]="newComment" rows="2"></textarea>
+          <div class="reply-footer">
+            <span class="char-count" [class.over]="newComment.length > 280">{{ 280 - newComment.length }}</span>
+            <button class="reply-btn" [disabled]="!newComment.trim() || newComment.length > 280 || isPosting"
+              (click)="postComment()">
+              {{ isPosting ? 'Posting...' : 'Reply' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="replies-divider"><span>{{ comments.length }} Replies</span></div>
+
+    <div class="replies-list">
+      <div *ngIf="comments.length === 0" class="empty-replies">No replies yet. Be the first!</div>
+      <div class="reply-item" *ngFor="let comment of comments">
+        <div class="reply-avatar">
+          <div class="avatar-placeholder small-avatar">U</div>
+        </div>
+        <div class="reply-body">
+          <div class="reply-header">
+            <span class="reply-name">User #{{ comment.userId }}</span>
+            <span class="reply-time">· {{ comment.createdAt | date:'MMM d' }}</span>
+          </div>
+          <p class="reply-text">{{ comment.commentText }}</p>
+          <button class="action-btn danger small" *ngIf="comment.userId === currentUserId"
+            (click)="deleteComment(comment.commentId)">🗑️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && !tweet" class="text-center p-5">
+    <p class="text-muted">Tweet not found.</p>
+    <button class="btn btn-primary" (click)="goBack()">Go Back</button>
+  </div>
+</div>

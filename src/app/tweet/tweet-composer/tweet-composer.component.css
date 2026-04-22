@@ -1,0 +1,225 @@
+.composer {
+
+  display: flex;
+
+  gap: 0.75rem;
+
+  padding: 1rem;
+
+  border-bottom: 1px solid #eff3f4;
+
+}
+
+.composer-avatar {
+  flex-shrink: 0;
+}
+
+.avatar-placeholder {
+
+  width: 44px;
+
+  height: 44px;
+
+  border-radius: 50%;
+
+  background-color: #55b4f3;
+
+  color: #070a2b;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-weight: 700;
+
+  font-size: 1rem;
+
+}
+
+.composer-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.composer-input {
+
+  width: 100%;
+
+  border: none;
+
+  outline: none;
+
+  font-size: 1.1rem;
+
+  resize: none;
+
+  background: transparent;
+
+  color: #0f1419;
+
+  font-family: inherit;
+
+  line-height: 1.5;
+
+  padding: 0.25rem 0;
+
+}
+
+.composer-input::placeholder {
+  color: #3d5060;
+}
+
+.media-preview-wrap {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 0.5rem;
+
+  margin-top: 0.5rem;
+
+}
+
+.media-preview-item {
+
+  position: relative;
+
+  width: 100px;
+
+  height: 100px;
+
+}
+
+.media-preview-img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: 8px;
+
+  border: 1px solid #eff3f4;
+
+}
+
+.remove-media-btn {
+
+  position: absolute;
+
+  top: 2px;
+
+  right: 2px;
+
+  background: rgba(0, 0, 0, 0.6);
+
+  color: #fff;
+
+  border: none;
+
+  border-radius: 50%;
+
+  width: 20px;
+
+  height: 20px;
+
+  font-size: 0.65rem;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+}
+
+.composer-footer {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-end;
+
+  gap: 1rem;
+
+  margin-top: 0.75rem;
+
+  padding-top: 0.75rem;
+
+  border-top: 1px solid #eff3f4;
+
+}
+
+.media-btn {
+
+  font-size: 1.2rem;
+
+  cursor: pointer;
+
+  padding: 0.25rem;
+
+  border-radius: 50%;
+
+  transition: background 0.2s;
+
+}
+
+.media-btn:hover {
+  background: #e8f5fe;
+}
+
+.file-input {
+  display: none;
+}
+
+.char-counter span {
+  font-size: 0.875rem;
+  color: #3d5060;
+}
+
+.char-counter span.warning {
+  color: #f4a700;
+}
+
+.char-counter span.over {
+  color: #f4212e;
+  font-weight: 700;
+}
+
+.tweet-btn {
+
+  background-color: #66aede;
+
+  color: #071736;
+
+  border: none;
+
+  border-radius: 9999px;
+
+  padding: 0.5rem 1.25rem;
+
+  font-size: 0.95rem;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s;
+
+}
+
+.tweet-btn:hover:not(:disabled) {
+  background-color: #1a8cd8;
+}
+
+.tweet-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

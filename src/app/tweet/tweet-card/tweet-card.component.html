@@ -1,0 +1,89 @@
+<div class="tweet-card" *ngIf="!tweet._deleted">
+    <img *ngIf="tweet.profilePictureUrl" [src]="tweet.profilePictureUrl" class="avatar-placeholder"
+        style="object-fit:cover; border-radius: 50%;" alt="avatar" />
+
+    <div *ngIf="!tweet.profilePictureUrl" class="avatar-placeholder">{{tweet.firstName?tweet.firstName[0].toUpperCase():
+        'U'}}</div>
+
+
+
+    <div class="tweet-body">
+        <div class="tweet-header">
+            <span class="user-name" style="cursor:pointer;">{{ getDisplayName() }}</span>
+            <span class="tweet-time">· {{ tweet.createdAt | date:'MMM d' }}</span>
+            <!-- Owner actions: edit & delete -->
+            <div class="tweet-owner-actions" *ngIf="isOwner && !isEditing" style="margin-left:auto;">
+                <button class="action-btn small" (click)="startEdit()" title="Edit tweet">✏️</button>
+                <button class="action-btn danger small" (click)="deleteTweet()" title="Delete tweet">🗑️</button>
+            </div>
+        </div>
+
+        <!-- Normal view -->
+        <div *ngIf="!isEditing">
+
+
+            <button class="tweet-text" (click)="goToTweetDetail()" type="button">{{ tweet.content }}</button>
+
+            <!-- Media -->
+
+            <div *ngIf="tweet.mediaUrls && tweet.mediaUrls.length > 0" class="tweet-media">
+
+                <ng-container *ngFor="let url of tweet.mediaUrls">
+
+                    <img *ngIf="!url.endsWith('.mp4')" [src]="url" class="tweet-media-img" alt="media"
+                        (click)="goToTweetDetail()" (keydown.enter)="goToTweetDetail()" tabindex="0" />
+
+                    <video *ngIf="url.endsWith('.mp4')" [src]="url" class="tweet-media-img" controls>
+                      <track kind="captions" label="Captions" />
+                    </video>
+
+                </ng-container>
+
+            </div>
+        </div>
+
+        <!-- Edit mode (US04) -->
+        <div *ngIf="isEditing" class="edit-mode">
+            <textarea class="edit-input" [(ngModel)]="editContent" rows="3" maxlength="280"></textarea>
+            <div class="edit-footer">
+                <span [class.text-danger]="editContent.length > 260">{{ 280 - editContent.length }}</span>
+                <div>
+                    <button class="action-btn" (click)="cancelEdit()">Cancel</button>
+                    <button class="tweet-save-btn" (click)="saveEdit()"
+                        [disabled]="!editContent.trim() || editContent.length > 280">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tweet-actions">
+            <button class="action-btn" (click)="toggleComments()">
+                💬 <span>{{ comments.length }}</span>
+            </button>
+            <button class="action-btn" [class.active-like]="isLiked" (click)="likeToggle()">
+                👍 <span>{{ likeCount }}</span>
+            </button>
+            <button class="action-btn" [class.active-dislike]="isDisliked" (click)="dislikeToggle()">
+                👎 <span>{{ dislikeCount }}</span>
+            </button>
+        </div>
+
+        <div *ngIf="showComments" class="tweet-comments">
+            <div *ngFor="let comment of comments" class="comment">
+                <div class="comment-body">
+                    <div class="comment-header">
+                        <span class="comment-name">User #{{ comment.userId }}</span>
+                        <span class="comment-date">· {{ comment.createdAt | date:'MMM d' }}</span>
+                    </div>
+                    <p class="comment-text">{{ comment.commentText }}</p>
+                    <span><button class="comment-action danger-sm" *ngIf="comment.userId === currentUserId"
+                        (click)="deleteComment(comment.commentId)" (keydown.enter)="deleteComment(comment.commentId)" tabindex="0" >🗑️ Delete</button></span>
+                </div>
+            </div>
+            <div class="add-comment">
+                <input class="comment-input" type="text" placeholder="Write a comment..." [(ngModel)]="newComment"
+                    (keyup.enter)="addComment()" />
+                <button class="t-btn" (click)="addComment()">Post</button>
+            </div>
+        </div>
+    </div>
+</div>

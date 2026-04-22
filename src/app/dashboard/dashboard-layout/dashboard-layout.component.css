@@ -1,0 +1,895 @@
+/* ── Layout ─────────────────────────────────── */
+
+.layout-root {
+
+    display: flex;
+
+    min-height: 100vh;
+
+    background-color: var(--bg-primary);
+
+}
+
+/* ── Sidebar ─────────────────────────────────── */
+
+.sidebar {
+
+    width: 275px;
+
+    min-height: 100vh;
+
+    position: sticky;
+
+    top: 0;
+
+    height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    padding: 0 1rem;
+
+    border-right: 1px solid var(--border-color);
+
+    overflow-y: auto;
+
+    background-color: var(--bg-primary);
+
+}
+
+.sidebar-logo {
+    padding: 0.75rem 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* ── Nav ─────────────────────────────────────── */
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+}
+
+.nav-link {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 1rem;
+
+    padding: 0.75rem;
+
+    border-radius: 9999px;
+
+    color: var(--text-primary);
+
+    text-decoration: none;
+
+    font-size: 1.05rem;
+
+    font-weight: 400;
+
+    transition: background-color 0.2s;
+
+}
+
+.nav-link:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.nav-link.active {
+    font-weight: 700;
+    color: var(--accent-blue);
+}
+
+.nav-icon {
+    font-size: 1.2rem;
+    width: 26px;
+    text-align: center;
+}
+
+/* ── Tweet Button ────────────────────────────── */
+
+.tweet-btn {
+
+    background-color: var(--accent-blue);
+
+    color: #fff;
+
+    border: none;
+
+    border-radius: 9999px;
+
+    padding: 0.75rem;
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    width: 100%;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+
+}
+
+.tweet-btn:hover {
+    background-color: var(--accent-blue-hover);
+}
+
+/* ── Sidebar Footer ──────────────────────────── */
+
+.sidebar-footer {
+
+    padding: 0.75rem 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.5rem;
+
+    margin-top: auto;
+
+}
+
+.theme-btn {
+
+    background: none;
+
+    border: none;
+
+    padding: 0.65rem 0.75rem;
+
+    border-radius: 9999px;
+
+    font-size: 0.9rem;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    width: 100%;
+
+    text-align: left;
+
+    color: var(--text-primary);
+
+    transition: background-color 0.2s;
+
+}
+
+.theme-btn:hover {
+    background-color: var(--bg-hover);
+}
+
+.logout-btn {
+
+    background: none;
+
+    border: none;
+
+    padding: 0.65rem 0.75rem;
+
+    border-radius: 9999px;
+
+    font-size: 0.9rem;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    width: 100%;
+
+    text-align: left;
+
+    color: var(--accent-red);
+
+    transition: background-color 0.2s;
+
+}
+
+.logout-btn:hover {
+    background-color: rgba(244, 33, 46, 0.1);
+}
+
+/* ── Mobile Overlay ──────────────────────────── */
+
+.mobile-overlay {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background-color: rgba(0, 0, 0, 0.5);
+
+    z-index: 199;
+
+}
+
+/* ── Main Area ───────────────────────────────── */
+
+.layout-main {
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+}
+
+/* ── Content Row ─────────────────────────────── */
+
+.content-row {
+    display: flex;
+    align-items: flex-start;
+    flex: 1;
+}
+
+/* ── Feed Column ─────────────────────────────── */
+
+.feed-column {
+
+    flex: 1;
+
+    min-width: 0;
+
+    min-height: 100vh;
+
+    border-right: 1px solid var(--border-color);
+
+}
+
+/* ── Trending Column ─────────────────────────── */
+
+.trending-column {
+
+    width: 320px;
+
+    flex-shrink: 0;
+
+    padding: 1rem;
+
+    position: sticky;
+
+    top: 0;
+
+    height: 100vh;
+
+    overflow-y: auto;
+
+}
+
+/* ── Mobile Navbar ───────────────────────────── */
+
+.mobile-navbar {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+    background-color: var(--bg-primary);
+
+    border-bottom: 1px solid var(--border-color);
+
+    padding: 0.5rem 1rem;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+.icon-btn {
+
+    background: none;
+
+    border: none;
+
+    font-size: 1.2rem;
+
+    cursor: pointer;
+
+    padding: 0.4rem;
+
+    color: var(--text-primary);
+
+}
+
+/* ── Composer Modal ──────────────────────────── */
+
+.composer-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.5);
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    padding-top: 3rem;
+
+    z-index: 999;
+
+}
+
+.composer-modal-box {
+
+    background: var(--bg-primary);
+
+    border-radius: 16px;
+
+    width: 100%;
+
+    max-width: 600px;
+
+    overflow: hidden;
+
+}
+
+.composer-modal-header {
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0.75rem 1rem;
+
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+.composer-title {
+
+    font-weight: 700;
+
+    font-size: 1rem;
+
+    color: var(--text-primary);
+
+    margin-left: 1rem;
+
+}
+
+.close-btn {
+
+    background: none;
+
+    border: none;
+
+    font-size: 1.1rem;
+
+    cursor: pointer;
+
+    padding: 0.3rem 0.6rem;
+
+    border-radius: 50%;
+
+    color: var(--text-primary);
+
+}
+
+.close-btn:hover {
+    background-color: var(--bg-hover);
+}
+
+/* ── Composer Tabs ───────────────────────────── */
+
+.composer-tabs {
+
+    display: flex;
+
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+.ctab {
+
+    flex: 1;
+
+    background: none;
+
+    border: none;
+
+    padding: 0.75rem;
+
+    font-size: 0.9rem;
+
+    font-weight: 500;
+
+    color: var(--text-secondary);
+
+    cursor: pointer;
+
+    position: relative;
+
+    transition: background-color 0.15s;
+
+}
+
+.ctab:hover {
+    background-color: var(--bg-hover);
+}
+
+.ctab.active {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.ctab.active::after {
+
+    content: '';
+
+    position: absolute;
+
+    bottom: 0;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 56px;
+
+    height: 3px;
+
+    background-color: var(--accent-blue);
+
+    border-radius: 99px;
+
+}
+
+/* ── Composer Body ───────────────────────────── */
+
+.composer-body {
+
+    display: flex;
+
+    gap: 0.75rem;
+
+    padding: 1rem;
+
+}
+
+.c-avatar {
+
+    width: 44px;
+
+    height: 44px;
+
+    border-radius: 50%;
+
+    background-color: var(--accent-blue);
+
+    color: #fff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-weight: 700;
+
+    font-size: 1rem;
+
+    flex-shrink: 0;
+
+}
+
+.composer-right {
+    flex: 1;
+    min-width: 0;
+}
+
+.composer-input {
+
+    width: 100%;
+
+    border: none;
+
+    outline: none;
+
+    font-size: 1.1rem;
+
+    resize: none;
+
+    background: transparent;
+
+    color: var(--text-primary);
+
+    font-family: inherit;
+
+    line-height: 1.5;
+
+    padding: 0.25rem 0;
+
+}
+
+.composer-input::placeholder {
+    color: var(--text-secondary);
+}
+
+/* ── Media Preview ───────────────────────────── */
+
+.media-previews {
+    margin-top: 0.5rem;
+}
+
+.media-preview-wrap {
+    position: relative;
+    display: inline-block;
+}
+
+.media-preview-img {
+
+    max-width: 100%;
+
+    max-height: 200px;
+
+    border-radius: 12px;
+
+    object-fit: cover;
+
+}
+
+.remove-media {
+
+    position: absolute;
+
+    top: 0.4rem;
+
+    right: 0.4rem;
+
+    background: rgba(0, 0, 0, 0.6);
+
+    color: #fff;
+
+    border: none;
+
+    border-radius: 50%;
+
+    width: 28px;
+
+    height: 28px;
+
+    cursor: pointer;
+
+    font-size: 0.8rem;
+
+}
+
+/* ── Toolbar ─────────────────────────────────── */
+
+.composer-toolbar {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-top: 0.75rem;
+
+    padding-top: 0.75rem;
+
+    border-top: 1px solid var(--border-color);
+
+}
+
+.toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.toolbar-btn {
+
+    background: none;
+
+    border: none;
+
+    color: var(--accent-blue);
+
+    font-size: 1.1rem;
+
+    cursor: pointer;
+
+    padding: 0.4rem;
+
+    border-radius: 50%;
+
+    transition: background-color 0.2s;
+
+    position: relative;
+
+}
+
+.toolbar-btn:hover {
+    background-color: rgba(29, 155, 240, 0.1);
+}
+
+.file-input {
+
+    position: absolute;
+
+    inset: 0;
+
+    opacity: 0;
+
+    cursor: pointer;
+
+    width: 100%;
+
+    height: 100%;
+
+}
+
+/* ── Char Ring ───────────────────────────────── */
+
+.composer-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.char-ring-wrap {
+
+    position: relative;
+
+    width: 32px;
+
+    height: 32px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+.char-ring {
+    width: 32px;
+    height: 32px;
+}
+
+.char-text {
+    position: absolute;
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+}
+
+.char-text.over {
+    color: var(--accent-red);
+}
+
+.divider-v {
+    width: 1px;
+    height: 24px;
+    background-color: var(--border-color);
+}
+
+.post-btn {
+
+    background-color: var(--accent-blue);
+
+    color: #fff;
+
+    border: none;
+
+    border-radius: 9999px;
+
+    padding: 0.5rem 1.25rem;
+
+    font-size: 0.95rem;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+
+}
+
+.post-btn:hover:not(:disabled) {
+    background-color: var(--accent-blue-hover);
+}
+
+.post-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ── Emoji Picker ────────────────────────────── */
+
+.emoji-picker {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.4rem;
+
+    padding: 0.5rem;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+
+    margin-top: 0.5rem;
+
+}
+
+.emoji-item {
+
+    font-size: 1.3rem;
+
+    cursor: pointer;
+
+    padding: 0.2rem;
+
+    border-radius: 4px;
+
+    transition: background-color 0.15s;
+
+}
+
+.emoji-item:hover {
+    background-color: var(--bg-hover);
+}
+
+/* ── Schedule ────────────────────────────────── */
+
+.schedule-wrap {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.5rem;
+
+    margin-top: 0.75rem;
+
+    padding: 0.5rem;
+
+    background: var(--bg-secondary);
+
+    border-radius: 8px;
+
+}
+
+.schedule-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.schedule-input {
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 8px;
+
+    padding: 0.3rem 0.5rem;
+
+    font-size: 0.875rem;
+
+    background: var(--bg-primary);
+
+    color: var(--text-primary);
+
+    flex: 1;
+
+}
+
+/* ── Preview ─────────────────────────────────── */
+
+.preview-body {
+    padding: 1rem;
+}
+
+.preview-tweet {
+
+    display: flex;
+
+    gap: 0.75rem;
+
+    padding: 1rem;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+
+}
+
+.preview-content {
+    flex: 1;
+}
+
+.preview-header {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    margin-bottom: 0.25rem;
+}
+
+.preview-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.preview-handle {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.preview-time {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.preview-text {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+.preview-empty {
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.preview-media {
+    width: 100%;
+    border-radius: 12px;
+    margin-top: 0.5rem;
+    max-height: 200px;
+    object-fit: cover;
+}
+
+/* ── Responsive ──────────────────────────────── */
+
+@media (max-width: 992px) {
+
+    .sidebar {
+
+        position: fixed;
+
+        left: -100%;
+
+        top: 0;
+
+        z-index: 200;
+
+        background-color: var(--bg-primary);
+
+        transition: left 0.3s ease;
+
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+
+    }
+}
+button.mobile-overlay { background: none; border: none; padding: 0; }
+
+button.emoji-item { background: none; border: none; cursor: pointer; font-size: 1.3rem; padding: 4px; border-radius: 4px; }
+button.emoji-item:hover { background: var(--bg-hover, #f0f3f4); }

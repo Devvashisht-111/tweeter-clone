@@ -1,0 +1,16 @@
+<div class="tweet-list">
+  <div *ngIf="isLoading">
+    <div class="skeleton-tweet" *ngFor="let i of [1,2,3]">
+      <div class="skeleton-avatar skeleton"></div>
+      <div class="skeleton-body">
+        <div class="skeleton skeleton-line" style="width:140px;"></div>
+        <div class="skeleton skeleton-line mt-2" style="width:100%;"></div>
+        <div class="skeleton skeleton-line mt-1" style="width:75%;"></div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="!isLoading && tweets.length === 0" class="empty-state"><p>No tweets yet.</p></div>
+  <div *ngIf="!isLoading && tweets.length > 0">
+    <app-tweet-card *ngFor="let tweet of tweets" [tweet]="tweet"></app-tweet-card>
+  </div>
+</div>

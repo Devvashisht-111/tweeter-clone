@@ -1,0 +1,29 @@
+<div class="follow-btn-wrapper">
+
+    <!-- Follow button -->
+
+    <button *ngIf="!isFollowing" class="btn-follow" [disabled]="isLoading" (click)="follow()">
+
+        <span *ngIf="!isLoading">Follow</span>
+
+        <span *ngIf="isLoading">...</span>
+
+    </button>
+
+    <!-- Following button -->
+
+    <button *ngIf="isFollowing" class="btn-following" [disabled]="isLoading" (click)="requestUnfollow()">
+
+        <span *ngIf="!isLoading">Following</span>
+
+        <span *ngIf="isLoading">...</span>
+
+    </button>
+
+    <!-- Unfollow confirm dialog -->
+
+    <app-unfollow-confirm-dialog *ngIf="showConfirm" [username]="username" [profilePictureUrl]="profilePictureUrl"
+        (confirmed)="confirmUnfollow()" (cancelled)="cancelUnfollow()"></app-unfollow-confirm-dialog>
+
+
+</div>

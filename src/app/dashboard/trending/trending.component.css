@@ -1,0 +1,11 @@
+.trending-card { background:var(--bg-secondary); border-radius:16px; padding:1rem; }
+.trending-title { font-weight:700; font-size:1.1rem; color:var(--text-primary); margin-bottom:0.75rem; }
+.skeleton-trend { padding:0.75rem 0; border-bottom:1px solid var(--border-color); }
+.trend-item { padding:0.75rem 0; border-bottom:1px solid var(--border-color); cursor:pointer; }
+.trend-item:hover { background:var(--bg-hover); margin:0 -1rem; padding:0.75rem 1rem; }
+.trend-item:last-child { border-bottom:none; }
+.trend-category { font-size:0.8rem; color:var(--text-secondary); margin-bottom:0.15rem; }
+.trend-hashtag { font-weight:700; font-size:0.95rem; color:var(--text-primary); margin-bottom:0.15rem; }
+.trend-count { font-size:0.8rem; color:var(--text-secondary); margin:0; }
+
+button.trend-item { background: none; border: none; width: 100%; text-align: left; cursor: pointer; padding: 0; }

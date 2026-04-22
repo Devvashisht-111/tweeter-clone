@@ -1,0 +1,116 @@
+<div class="composer">
+
+  <!-- Avatar -->
+
+  <div class="composer-avatar">
+
+      <img *ngIf="currentUserPic" [src]="currentUserPic" class="avatar-placeholder"
+            style="object-fit:cover;" alt="avatar" />
+
+        <div *ngIf="!currentUserPic" class="avatar-placeholder">{{ currentUserInitial }}</div>
+
+  </div>
+
+  <!-- Input area -->
+
+  <div class="composer-body">
+
+    <textarea
+
+      class="composer-input"
+
+      placeholder="What's happening?"
+
+      [(ngModel)]="content"
+
+      rows="3"
+
+    ></textarea>
+
+    <!-- Media previews -->
+
+    <div *ngIf="mediaPreviewUrls.length > 0" class="media-preview-wrap">
+
+      <div *ngFor="let url of mediaPreviewUrls; let i = index" class="media-preview-item">
+
+        <img *ngIf="!url.startsWith('data:video')" [src]="url" class="media-preview-img" alt="media" />
+
+        <video *ngIf="url.startsWith('data:video')" [src]="url" class="media-preview-img" controls>
+        <track kind="captions" label="Captions" />
+      </video>
+
+        <button class="remove-media-btn" (click)="removeMedia(i)">✕</button>
+
+      </div>
+
+    </div>
+
+    <!-- Error -->
+
+    <div *ngIf="errorMessage" class="text-danger small mt-1">{{ errorMessage }}</div>
+
+    <!-- Upload status -->
+
+    <div *ngIf="mediaUploadLoading" class="text-muted small mt-1">Uploading media...</div>
+
+    <!-- Bottom bar -->
+
+    <div class="composer-footer">
+
+      <!-- Media upload button -->
+
+      <label class="media-btn" title="Add image or video">
+
+        🖼️
+
+        <input
+
+          type="file"
+
+          class="file-input"
+
+          accept="image/jpeg,image/png,image/gif,video/mp4"
+
+          (change)="onMediaSelect($event)"
+
+          [disabled]="mediaUploadLoading"
+
+        />
+
+      </label>
+
+      <!-- Character counter -->
+
+      <div class="char-counter">
+
+        <span [class.warning]="remaining <= 20" [class.over]="isOverLimit">
+
+          {{ remaining }}
+
+        </span>
+
+      </div>
+
+      <!-- Tweet button -->
+
+      <button
+
+        class="tweet-btn"
+
+        [disabled]="!canTweet"
+
+        (click)="onSubmit()"
+
+      >
+
+        <span *ngIf="!isLoading">Tweet</span>
+
+        <span *ngIf="isLoading">Posting...</span>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

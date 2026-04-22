@@ -1,0 +1,50 @@
+.media-gallery {
+    width: 100%;
+}
+
+.gallery-header {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #eff3f4;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 10;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    padding: 2px;
+}
+
+.gallery-item {
+    aspect-ratio: 1;
+    overflow: hidden;
+}
+
+.skeleton-item {
+    aspect-ratio: 1;
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #f0f3f4 25%, #e8ecef 50%, #f0f3f4 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #536471;
+}

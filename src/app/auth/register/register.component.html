@@ -1,0 +1,283 @@
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light">
+
+  <div class="card shadow p-4" style="width: 100%; max-width: 480px;">
+
+    <!-- Logo -->
+
+    <div class="text-center mb-4">
+
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="#1d9bf0">
+
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+
+      </svg>
+
+      <h4 class="mt-2 fw-bold">Create your account</h4>
+
+    </div>
+
+    <!-- Error -->
+
+    <div *ngIf="errorMessage" class="alert alert-danger py-2">
+
+      {{ errorMessage }}
+
+    </div>
+
+    <div *ngIf="successMessage" class="alert alert-success py-2">
+      {{successMessage}}
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+
+      <!-- First + Last Name -->
+
+      <div class="row g-2 mb-3">
+
+        <div class="col-6">
+
+          <label for="reg-firstName" class="form-label fw-semibold">First Name</label>
+
+          <input
+
+            type="text"
+
+            class="form-control"
+
+            formControlName="firstName"
+
+            placeholder="John"
+
+            [class.is-invalid]="firstName.invalid && firstName.touched"
+
+          />
+
+          <div class="invalid-feedback">
+
+            <span *ngIf="firstName.errors?.['required']">Please provide a valid first name</span>
+
+            <span *ngIf="firstName.errors?.['invalidName']">First letter must be capital</span>
+
+          </div>
+
+        </div>
+
+        <div class="col-6">
+
+          <label for="reg-lastName" class="form-label fw-semibold">Last Name</label>
+
+          <input
+
+            type="text"
+
+            class="form-control"
+
+            formControlName="lastName"
+
+            placeholder="Doe"
+
+            [class.is-invalid]="lastName.invalid && lastName.touched"
+
+          />
+
+          <div class="invalid-feedback">
+
+            <span *ngIf="lastName.errors?.['required']">Please provide a valid last name</span>
+
+            <span *ngIf="lastName.errors?.['invalidName']">First letter must be capital</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Email -->
+
+      <div class="mb-3">
+
+        <label for="reg-email" class="form-label fw-semibold">Email Address</label>
+
+        <input
+
+          type="email"
+
+          class="form-control"
+
+          formControlName="email"
+
+          placeholder="you@example.com"
+
+          [class.is-invalid]="email.invalid && email.touched"
+
+        />
+
+        <div class="invalid-feedback">
+
+          <span *ngIf="email.errors?.['required']">Please provide a valid email</span>
+
+          <span *ngIf="email.errors?.['pattern']">Email must end with .com, .org or .in</span>
+
+        </div>
+
+      </div>
+
+      <!-- Username -->
+
+      <div class="mb-3">
+
+        <label for="reg-username" class="form-label fw-semibold">Username</label>
+
+        <div class="input-group">
+
+          <span class="input-group-text">@</span>
+
+          <input
+
+            type="text"
+
+            class="form-control"
+
+            formControlName="username"
+
+            placeholder="johndoe"
+
+            [class.is-invalid]="username.invalid && username.touched"
+
+          />
+
+          <div class="invalid-feedback">
+
+            <span *ngIf="username.errors?.['required']">Please provide a valid username</span>
+
+            <span *ngIf="username.errors?.['minlength']">Minimum 3 characters</span>
+
+            <span *ngIf="username.errors?.['pattern']">Letters, numbers and underscores only</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Password -->
+
+      <div class="mb-3">
+
+        <label class="form-label fw-semibold" for="reg-password">Password</label>
+
+        <div class="input-group">
+
+          <input
+
+            id="reg-password"
+
+            [type]="showPassword ? 'text' : 'password'"
+
+            class="form-control"
+
+            formControlName="password"
+
+            placeholder="8-16 characters"
+
+            [class.is-invalid]="password.invalid && password.touched"
+
+          />
+
+          <button class="btn btn-outline-secondary" type="button" (click)="togglePassword()">
+
+            {{ showPassword ? 'Hide' : 'Show' }}
+
+          </button>
+
+          <div class="invalid-feedback">
+
+            <span *ngIf="password.errors?.['required']">Please provide a valid password</span>
+
+            <span *ngIf="password.errors?.['passwordLength']">Password must be 8-16 characters</span>
+
+            <span *ngIf="password.errors?.['missingUpper']">Add at least one uppercase letter</span>
+
+            <span *ngIf="password.errors?.['missingLower']">Add at least one lowercase letter</span>
+
+            <span *ngIf="password.errors?.['missingDigit']">Add at least one number</span>
+
+            <span *ngIf="password.errors?.['missingSpecial']">Add at least one special character</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Confirm Password -->
+
+      <div class="mb-4">
+
+        <label for="reg-confirm" class="form-label fw-semibold">Confirm Password</label>
+
+        <div class="input-group">
+
+          <input
+
+            [type]="showConfirm ? 'text' : 'password'"
+
+            class="form-control"
+
+            formControlName="confirmPassword"
+
+            placeholder="Re-enter password"
+
+            [class.is-invalid]="passwordMismatch"
+
+          />
+
+          <button class="btn btn-outline-secondary" type="button" (click)="toggleConfirm()">
+
+            {{ showConfirm ? 'Hide' : 'Show' }}
+
+          </button>
+
+          <div class="invalid-feedback">
+
+            Passwords do not match
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Submit -->
+
+      <button
+
+        type="submit"
+
+        class="btn btn-primary w-100 fw-bold"
+
+        [disabled]="isLoading"
+
+      >
+
+        <span *ngIf="!isLoading">Create Account</span>
+
+        <span *ngIf="isLoading">Creating account...</span>
+
+      </button>
+
+    </form>
+
+    <hr/>
+
+    <p class="text-center mb-0 small">
+
+      Already have an account?
+
+      <a routerLink="/auth/login" class="fw-bold">Sign in</a>
+
+    </p>
+
+  </div>
+
+</div>

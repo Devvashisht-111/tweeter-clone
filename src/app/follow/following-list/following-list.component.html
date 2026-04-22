@@ -1,0 +1,49 @@
+<div class="following-list">
+
+  <!-- Unfollow Confirmation Dialog (US09) -->
+  <app-unfollow-confirm-dialog
+    *ngIf="confirmUser"
+    (confirmed)="confirmUnfollow()"
+    (cancelled)="cancelUnfollow()">
+  </app-unfollow-confirm-dialog>
+
+  <!-- Header -->
+  <div class="list-header">
+    <button class="back-btn" (click)="goBack()">← Back</button>
+    <h6 class="fw-bold mb-0">Following</h6>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading">
+    <div class="skeleton-user" *ngFor="let i of [1,2,3]">
+      <div class="skeleton" style="width:44px;height:44px;border-radius:50%;flex-shrink:0;"></div>
+      <div class="flex-1 w-100">
+        <div class="skeleton mb-2" style="width:120px;height:14px;border-radius:4px;"></div>
+        <div class="skeleton" style="width:80px;height:12px;border-radius:4px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div *ngIf="!isLoading && users.length === 0" class="empty-state">
+    Not following anyone yet.
+  </div>
+
+  <!-- Users list -->
+  <div class="user-row" *ngFor="let user of users">
+    <button class="avatar-placeholder" (click)="goToProfile(user.id)" type="button" aria-label="View Profile">{{ getInitials(user) }}</button>
+    <button class="user-info" (click)="goToProfile(user.id)" type="button">
+      <p class="user-name mb-0">{{ user.firstName }} {{ user.lastName }}</p>
+      <p class="user-handle mb-0">@{{ user.username }}</p>
+      <p *ngIf="user.bio" class="user-bio mb-0">{{ user.bio }}</p>
+    </button>
+    <button
+      class="follow-btn"
+      [class.following]="user.isFollowing"
+      (click)="user.isFollowing ? requestUnfollow(user) : onFollow(user)"
+    >
+      {{ user.isFollowing ? 'Following' : 'Follow' }}
+    </button>
+  </div>
+
+</div>

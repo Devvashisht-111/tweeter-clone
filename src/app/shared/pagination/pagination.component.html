@@ -1,0 +1,9 @@
+<div class="pagination">
+
+    <button class="page-btn" [disabled]="currentPage === 1" (click)="prev()">← Prev</button>
+
+    <span class="page-info">{{ currentPage }} / {{ totalPages }}</span>
+
+    <button class="page-btn" [disabled]="currentPage === totalPages" (click)="next()">Next →</button>
+
+</div>

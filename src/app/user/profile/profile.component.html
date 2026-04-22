@@ -1,0 +1,156 @@
+<div class="profile-page">
+
+  <div *ngIf="isLoading" class="p-4">
+
+    <div class="skeleton" style="width:100%;height:200px;border-radius:0;"></div>
+
+    <div class="d-flex justify-content-between align-items-end mt-2 px-3">
+
+      <div class="skeleton" style="width:80px;height:80px;border-radius:50%;margin-top:-40px;"></div>
+
+    </div>
+
+    <div class="px-3 mt-3">
+
+      <div class="skeleton mb-2" style="width:140px;height:16px;border-radius:4px;"></div>
+
+      <div class="skeleton" style="width:100px;height:14px;border-radius:4px;"></div>
+
+    </div>
+
+  </div>
+
+  <div *ngIf="!isLoading && user">
+
+    <!-- Cover Photo -->
+
+    <div class="cover-photo">
+
+      <img *ngIf="user.coverPhotoUrl" [src]="user.coverPhotoUrl" class="cover-img" alt="Cover" />
+
+      <div *ngIf="!user.coverPhotoUrl" class="cover-placeholder"></div>
+
+    </div>
+
+    <div class="profile-top px-3">
+
+      <!-- Profile Picture -->
+
+      <div class="avatar-wrap">
+
+        <img *ngIf="user.profilePictureUrl" [src]="user.profilePictureUrl" class="profile-avatar" alt="Avatar" />
+
+        <div *ngIf="!user.profilePictureUrl" class="avatar-placeholder">{{ getInitials() }}</div>
+
+      </div>
+
+      <div>
+
+        <button *ngIf="isOwnProfile" class="edit-btn" (click)="editProfile()">Edit profile</button>
+
+        <button *ngIf="!isOwnProfile" class="edit-btn" [class.following-btn]="isFollowing" [disabled]="followLoading"
+          (click)="isFollowing ? showUnfollowDialog() : toggleFollow()">
+
+          {{ followLoading ? '...' : (isFollowing ? 'Following' : 'Follow') }}
+
+        </button>
+
+        <app-unfollow-confirm-dialog *ngIf="showConfirmDialog" [username]="user.username"
+          [profilePictureUrl]="user.profilePictureUrl" (confirmed)="confirmUnfollow()"
+          (cancelled)="cancelUnfollowDialog()">
+
+        </app-unfollow-confirm-dialog>
+
+
+      </div>
+
+    </div>
+
+    <div class="user-info px-3 mt-2">
+
+      <h5 class="fw-bold mb-0">{{ user.firstName }} {{ user.lastName }}</h5>
+
+      <p class="text-muted mb-1" *ngIf="user.username">@{{ user.username }}</p>
+
+      <p *ngIf="user.bio" class="mb-1">{{ user.bio }}</p>
+
+      <div class="user-meta">
+
+        <span *ngIf="user.location">📍 {{ user.location }}</span>
+
+        <span *ngIf="user.website">🔗 <a [href]="user.website" target="_blank">{{ user.website }}</a></span>
+
+        <span *ngIf="user.createdAt">📅 Joined {{ user.createdAt | date:'MMMM y' }}</span>
+
+      </div>
+
+      <div class="follow-stats mt-2">
+
+        <button class="stat-link" (click)="goToFollowing()" type="button"><strong>{{ user.followingCount || 0 }}</strong>
+          Following</button>
+
+        <button class="stat-link" (click)="goToFollowers()" type="button"><strong>{{ user.followersCount || 0 }}</strong>
+          Followers</button>
+
+      </div>
+
+    </div>
+
+    <div class="profile-tabs mt-3">
+
+      <button class="tab-btn" [class.active]="activeTab === 'tweets'" (click)="setTab('tweets')">Tweets</button>
+
+      <button class="tab-btn" [class.active]="activeTab === 'media'" (click)="setTab('media')">Media</button>
+
+      <button class="tab-btn" [class.active]="activeTab === 'likes'" (click)="setTab('likes')">Likes</button>
+
+    </div>
+
+    <div *ngIf="activeTab === 'tweets'">
+
+      <div *ngIf="tweetsLoading" class="p-3">
+
+        <div class="skeleton mb-2" style="width:100%;height:80px;border-radius:8px;"></div>
+
+        <div class="skeleton" style="width:100%;height:80px;border-radius:8px;"></div>
+
+      </div>
+
+      <app-tweet-card *ngFor="let tweet of userTweets" [tweet]="tweet"></app-tweet-card>
+
+      <div *ngIf="!tweetsLoading && userTweets.length === 0" class="empty-state">No tweets yet.</div>
+
+    </div>
+
+    <div *ngIf="activeTab === 'media'" class="media-grid-wrap px-3 py-2">
+
+      <div *ngIf="tweetsLoading" class="empty-state">Loading...</div>
+
+      <div *ngIf="!tweetsLoading && mediaTweets.length === 0" class="empty-state">No media yet.</div>
+
+      <div class="media-grid">
+
+        <ng-container *ngFor="let tweet of mediaTweets">
+
+          <ng-container *ngFor="let url of tweet.mediaUrls">
+
+            <button class="media-grid-item-btn" (click)="goToTweet(tweet.tweetId)" type="button" aria-label="View tweet"><img [src]="url" class="media-grid-item" alt="Tweet media" /></button>
+
+            <video *ngIf="url.endsWith('.mp4')" [src]="url" class="media-grid-item" controls>
+            <track kind="captions" label="Captions" />
+          </video>
+
+          </ng-container>
+
+        </ng-container>
+
+      </div>
+
+    </div>
+
+
+    <div *ngIf="activeTab === 'likes'" class="empty-state">Likes coming soon.</div>
+
+  </div>
+
+</div>

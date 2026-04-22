@@ -1,0 +1,19 @@
+<dialog class="dialog-overlay" (keydown.escape)="cancel()" aria-modal="true" open>
+
+    <div class="dialog-box" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+
+        <h5 class="fw-bold mb-2">{{ title }}</h5>
+
+        <p class="text-muted small mb-4">{{ message }}</p>
+
+        <div class="dialog-actions">
+
+            <button class="btn-confirm" (click)="confirm()">{{ confirmText }}</button>
+
+            <button class="btn-cancel" (click)="cancel()">{{ cancelText }}</button>
+
+        </div>
+
+    </div>
+
+</dialog>

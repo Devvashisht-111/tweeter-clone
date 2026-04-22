@@ -1,0 +1,22 @@
+<div class="media-upload">
+
+    <div class="upload-zone" [class.dragging]="isDragging" (drop)="onDrop($event)" (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave()" *ngIf="!preview">
+
+        <p class="upload-icon">📁</p>
+
+        <p class="upload-text">Drag & drop or click to upload</p>
+
+        <input type="file" class="file-input" accept="image/*,video/*" (change)="onFileSelected($event)" />
+
+    </div>
+
+    <div class="preview-wrap" *ngIf="preview">
+
+        <img [src]="preview" class="preview-img" alt="Preview" />
+
+        <button class="clear-btn" (click)="clearPreview()">✕ Remove</button>
+
+    </div>
+
+</div>

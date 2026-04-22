@@ -1,0 +1,272 @@
+<div class="layout-root">
+
+  <!-- Mobile overlay -->
+
+  <button class="mobile-overlay" [class.visible]="isMobileMenuOpen" (click)="toggleMobileMenu()" (keydown.enter)="toggleMobileMenu()" aria-label="Close menu"></button>
+
+  <!-- Sidebar -->
+
+  <aside class="sidebar" [class.open]="isMobileMenuOpen" aria-label="Main navigation">
+
+    <div class="sidebar-logo">
+
+      <svg viewBox="0 0 24 24" width="32" height="32" fill="#1d9bf0">
+
+        <path
+          d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+
+      </svg>
+
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <a *ngFor="let link of navLinks" [routerLink]="link.route" class="nav-link" [class.active]="isActive(link.route)"
+        (click)="toggleMobileMenu()">
+
+        <span class="nav-icon">{{ link.icon }}</span>
+
+        <span class="nav-label">{{ link.label }}</span>
+
+      </a>
+
+      <button class="tweet-btn mt-3" (click)="openComposer()">+ Tweet</button>
+
+    </nav>
+
+    <div class="sidebar-footer">
+
+      <button class="theme-btn" (click)="toggleTheme()">
+
+        {{ isDark ? '☀️ Light mode' : '🌙 Dark mode' }}
+
+      </button>
+
+      <button class="logout-btn" (click)="logout()">🚪 Logout</button>
+
+    </div>
+
+  </aside>
+
+  <!-- Main area -->
+
+  <div class="layout-main">
+
+    <!-- Mobile navbar -->
+
+    <header class="mobile-navbar d-flex d-lg-none">
+
+      <button class="icon-btn" (click)="toggleMobileMenu()">☰</button>
+
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="#1d9bf0">
+
+        <path
+          d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+
+      </svg>
+
+      <button class="icon-btn" (click)="toggleTheme()">{{ isDark ? '☀️' : '🌙' }}</button>
+
+    </header>
+
+    <!-- Content row -->
+
+    <div class="content-row">
+
+      <!-- Feed -->
+
+      <main class="feed-column">
+
+        <router-outlet></router-outlet>
+
+      </main>
+
+      <!-- Trending -->
+
+      <aside class="trending-column d-none d-lg-block" aria-label="Trending topics">
+
+        <app-trending></app-trending>
+
+      </aside>
+
+    </div>
+
+  </div>
+
+  <!-- Tweet Composer Modal -->
+
+  <dialog class="composer-modal" *ngIf="isComposerOpen" (click)="closeComposer()" (keydown.escape)="closeComposer()" aria-modal="true" open>
+
+    <div class="composer-modal-box" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+
+      <!-- Header -->
+
+      <div class="composer-modal-header">
+
+        <button class="close-btn" (click)="closeComposer()">✕</button>
+
+        <span class="composer-title">Create Tweet</span>
+
+      </div>
+
+      <!-- Tabs -->
+
+      <div class="composer-tabs">
+
+        <button class="ctab" [class.active]="composerTab === 'compose'"
+          (click)="composerTab = 'compose'">Compose</button>
+
+        <button class="ctab" [class.active]="composerTab === 'preview'"
+          (click)="composerTab = 'preview'">Preview</button>
+
+      </div>
+
+      <!-- Compose view -->
+
+      <div class="composer-body" *ngIf="composerTab === 'compose'">
+
+        <div class="c-avatar">U</div>
+
+        <div class="composer-right">
+
+          <textarea class="composer-input" placeholder="What's happening?" [(ngModel)]="tweetContent"
+            rows="4"></textarea>
+
+          <!-- Media preview -->
+
+          <div class="media-previews" *ngIf="mediaPreview">
+
+            <div class="media-preview-wrap">
+
+              <img [src]="mediaPreview" class="media-preview-img" alt="Media" />
+
+              <button class="remove-media" (click)="removeMedia()">✕</button>
+
+            </div>
+
+          </div>
+
+          <!-- Toolbar -->
+
+          <div class="composer-toolbar">
+
+            <div class="toolbar-actions">
+
+              <label class="toolbar-btn" title="Add image">
+
+                🖼️
+
+                <input type="file" accept="image/*,video/*" class="file-input" (change)="onMediaSelected($event)" />
+
+              </label>
+
+              <button class="toolbar-btn" title="Add emoji" (click)="toggleEmojiPicker()">😊</button>
+
+              <label class="toolbar-btn" title="Add GIF">
+
+                GIF
+
+                <input type="file" accept="image/gif" class="file-input" (change)="onMediaSelected($event)" />
+
+              </label>
+
+              <button class="toolbar-btn" title="Schedule tweet" (click)="toggleSchedule()">🗓️</button>
+
+            </div>
+
+            <div class="composer-footer">
+
+              <div class="char-ring-wrap">
+
+                <svg class="char-ring" viewBox="0 0 36 36">
+
+                  <circle cx="18" cy="18" r="15" fill="none" stroke="#eff3f4" stroke-width="3" />
+
+                  <circle cx="18" cy="18" r="15" fill="none"
+                    [attr.stroke]="tweetContent.length > 260 ? (tweetContent.length > 280 ? '#f4212e' : '#f4a700') : '#1d9bf0'"
+                    stroke-width="3" stroke-dasharray="94.2"
+                    [attr.stroke-dashoffset]="94.2 - (94.2 * tweetContent.length / 280)" stroke-linecap="round"
+                    transform="rotate(-90 18 18)" />
+
+                </svg>
+
+                <span *ngIf="tweetContent.length > 260" class="char-text" [class.over]="tweetContent.length > 280">
+
+                  {{ 280 - tweetContent.length }}
+
+                </span>
+
+              </div>
+
+              <div class="divider-v"></div>
+
+              <button class="post-btn" [disabled]="!tweetContent.trim() || tweetContent.length > 280"
+                (click)="postTweet()">
+
+                {{ scheduleDate ? 'Schedule' : 'Tweet' }}
+
+              </button>
+
+            </div>
+
+          </div>
+
+          <!-- Emoji picker -->
+
+          <div class="emoji-picker" *ngIf="showEmojiPicker">
+
+            <button *ngFor="let emoji of emojis" class="emoji-item" (click)="addEmoji(emoji)" type="button">{{ emoji }}</button>
+
+          </div>
+
+          <!-- Schedule picker -->
+
+          <div class="schedule-wrap" *ngIf="showSchedule">
+
+            <label class="schedule-label" for="schedule-dt-input">Schedule for:</label>
+
+            <input id="schedule-dt-input" type="datetime-local" class="schedule-input" [(ngModel)]="scheduleDate" />
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Preview view -->
+
+      <div class="preview-body" *ngIf="composerTab === 'preview'">
+
+        <div class="preview-tweet">
+
+          <div class="c-avatar">U</div>
+
+          <div class="preview-content">
+
+            <div class="preview-header">
+
+              <span class="preview-name">John Doe</span>
+
+              <span class="preview-handle">@johndoe</span>
+
+              <span class="preview-time">· just now</span>
+
+            </div>
+
+            <p class="preview-text" *ngIf="tweetContent">{{ tweetContent }}</p>
+
+            <p class="preview-empty" *ngIf="!tweetContent">Nothing to preview yet...</p>
+
+            <img *ngIf="mediaPreview" [src]="mediaPreview" class="preview-media" alt="Media" />
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </dialog>
+
+</div>

@@ -1,0 +1,79 @@
+.tweet-list {
+
+  width: 100%;
+
+}
+
+/* ── Skeleton ───────────────────────────────── */
+
+.skeleton-tweet {
+
+  display: flex;
+
+  gap: 0.75rem;
+
+  padding: 1rem;
+
+  border-bottom: 1px solid #eff3f4;
+
+}
+
+.skeleton-avatar {
+
+  width: 44px;
+
+  height: 44px;
+
+  border-radius: 50%;
+
+  flex-shrink: 0;
+
+}
+
+.skeleton-body {
+
+  flex: 1;
+
+}
+
+.skeleton-line {
+
+  height: 14px;
+
+  border-radius: 4px;
+
+  display: block;
+
+}
+
+.skeleton {
+
+  background: linear-gradient(90deg, #f0f3f4 25%, #e8ecef 50%, #f0f3f4 75%);
+
+  background-size: 200% 100%;
+
+  animation: shimmer 1.4s infinite;
+
+}
+
+@keyframes shimmer {
+
+  0%   { background-position: 200% 0; }
+
+  100% { background-position: -200% 0; }
+
+}
+
+/* ── Empty State ────────────────────────────── */
+
+.empty-state {
+
+  text-align: center;
+
+  padding: 3rem 1rem;
+
+  color: #536471;
+
+  font-size: 0.95rem;
+
+}

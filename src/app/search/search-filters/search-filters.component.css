@@ -1,0 +1,29 @@
+.search-filters {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #eff3f4;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: none;
+    border: 1px solid #cfd9de;
+    border-radius: 9999px;
+    padding: 0.35rem 1rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+    color: #536471;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    background-color: #f0f3f4;
+}
+
+.filter-btn.active {
+    background-color: #0a7abf;
+    border-color: #0a7abf;
+    color: #fff;
+    font-weight: 700;
+}

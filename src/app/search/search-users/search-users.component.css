@@ -1,0 +1,18 @@
+.search-users, .search-tweets { width:100%; }
+.skeleton-user, .skeleton-tweet { display:flex; gap:1rem; padding:1rem; border-bottom:1px solid var(--border-color); align-items:center; }
+.empty-state { text-align:center; padding:3rem 1rem; color:var(--text-secondary); }
+.user-row, .tweet-row { display:flex; align-items:center; gap:0.75rem; padding:0.75rem 1rem; border-bottom:1px solid var(--border-color); transition:background 0.15s; }
+.user-row:hover, .tweet-row:hover { background:var(--bg-hover); }
+.avatar-placeholder { width:44px; height:44px; border-radius:50%; background-color:var(--accent-blue); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem; flex-shrink:0; }
+.user-info, .tweet-body { flex:1; min-width:0; }
+.user-name { font-weight:700; font-size:0.95rem; color:var(--text-primary); }
+.user-handle { color:var(--text-secondary); font-size:0.875rem; }
+.user-bio { color:var(--text-secondary); font-size:0.875rem; }
+.tweet-header { display:flex; gap:0.4rem; align-items:center; margin-bottom:0.25rem; flex-wrap:wrap; }
+.tweet-time { color:var(--text-secondary); font-size:0.875rem; }
+.tweet-text { color:var(--text-primary); font-size:0.95rem; line-height:1.5; }
+.follow-btn { background-color:#0f1419; color:#fff; border:none; border-radius:9999px; padding:0.4rem 1rem; font-weight:700; font-size:0.875rem; cursor:pointer; transition:0.2s; white-space:nowrap; }
+.follow-btn.following { background:transparent; color:var(--text-primary); border:1px solid var(--border-color); }
+.follow-btn.following:hover { background:rgba(248, 137, 144, 0.1); color:#8b0000; border-color:#b71c2c; }
+
+button.user-row { background: none; border: none; width: 100%; text-align: left; cursor: pointer; padding: 0; display: flex; align-items: center; gap: 0.75rem; }

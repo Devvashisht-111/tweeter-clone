@@ -1,0 +1,21 @@
+<div class="timeline">
+  <app-tweet-composer (tweetPosted)="onTweetPosted()"></app-tweet-composer>
+
+  <div *ngIf="isLoading" class="p-3">
+    <div class="tweet-skeleton" *ngFor="let i of [1,2,3]">
+      <div class="skeleton-avatar skeleton"></div>
+      <div class="skeleton-body">
+        <div class="skeleton skeleton-line" style="width:140px;"></div>
+        <div class="skeleton skeleton-line mt-2" style="width:100%;"></div>
+        <div class="skeleton skeleton-line mt-1" style="width:75%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && error" class="empty-state text-danger">{{ error }}</div>
+  <div *ngIf="!isLoading && !error && tweets.length === 0" class="empty-state">No tweets yet. Be the first!</div>
+
+  <div *ngIf="!isLoading && tweets.length > 0">
+    <app-tweet-card *ngFor="let tweet of tweets" [tweet]="tweet" (deleted)="onTweetDeleted($event)"></app-tweet-card>
+  </div>
+</div>

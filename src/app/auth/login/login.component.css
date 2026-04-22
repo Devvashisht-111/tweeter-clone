@@ -1,0 +1,57 @@
+.card {
+
+  border-radius: 16px;
+
+  border: 1px solid #eff3f4;
+
+}
+
+.btn-primary {
+
+  background-color: #1d9bf0;
+
+  border-color: #1d9bf0;
+
+  border-radius: 9999px;
+
+  padding: 0.6rem;
+
+}
+
+.btn-primary:hover {
+
+  background-color: #1a8cd8;
+
+  border-color: #1a8cd8;
+
+}
+
+.form-control {
+
+  border-radius: 8px;
+
+  padding: 0.6rem 0.9rem;
+
+}
+
+.form-control:focus {
+
+  border-color: #1d9bf0;
+
+  box-shadow: 0 0 0 3px rgba(29, 155, 240, 0.15);
+
+}
+
+a {
+
+  color: #1d9bf0;
+
+}
+
+a:hover {
+
+  color: #1a8cd8;
+
+}
+
+

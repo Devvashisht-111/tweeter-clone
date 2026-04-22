@@ -1,0 +1,394 @@
+.tweet-detail {
+
+  width: 100%;
+
+}
+
+/* ── Header ─────────────────────────────────── */
+
+.detail-header {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 1rem;
+
+  padding: 0.75rem 1rem;
+
+  position: sticky;
+
+  top: 0;
+
+  background-color: #fff;
+
+  border-bottom: 1px solid #eff3f4;
+
+  z-index: 10;
+
+}
+
+.back-btn {
+
+  background: none;
+
+  border: none;
+
+  font-size: 0.95rem;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  color: #0f1419;
+
+  padding: 0.4rem 0.75rem;
+
+  border-radius: 9999px;
+
+  transition: background-color 0.2s;
+
+}
+
+.back-btn:hover { background-color: #f0f3f4; }
+
+/* ── Avatar ─────────────────────────────────── */
+
+.avatar-placeholder {
+
+  width: 48px;
+
+  height: 48px;
+
+  border-radius: 50%;
+
+  background-color: #0a7abf;
+
+  color: #fff;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-weight: 700;
+
+  font-size: 1rem;
+
+  flex-shrink: 0;
+
+}
+
+.small-avatar { width: 36px; height: 36px; font-size: 0.875rem; }
+
+/* ── User ───────────────────────────────────── */
+
+.detail-user { border-bottom: 1px solid #eff3f4; }
+
+/* ── Content ────────────────────────────────── */
+
+.detail-content { border-bottom: 1px solid #eff3f4; }
+
+.tweet-text {
+
+  font-size: 1.2rem;
+
+  color: #0f1419;
+
+  line-height: 1.6;
+
+  margin-bottom: 0.5rem;
+
+}
+
+/* ── Stats ──────────────────────────────────── */
+
+.detail-stats {
+
+  display: flex;
+
+  gap: 1.5rem;
+
+  border-bottom: 1px solid #eff3f4;
+
+  font-size: 0.9rem;
+
+  color: #3d5060;
+
+  flex-wrap: wrap;
+
+}
+
+.detail-stats strong { color: #0f1419; }
+
+/* ── Actions ────────────────────────────────── */
+
+.detail-actions {
+
+  display: flex;
+
+  gap: 0.5rem;
+
+  border-bottom: 1px solid #eff3f4;
+
+  flex-wrap: wrap;
+
+}
+
+.action-btn {
+
+  background: none;
+
+  border: none;
+
+  color: #3d5060;
+
+  font-size: 0.875rem;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 0.3rem;
+
+  padding: 0.5rem 0.75rem;
+
+  border-radius: 9999px;
+
+  transition: color 0.2s, background-color 0.2s;
+
+}
+
+.action-btn:hover { background-color: rgba(86, 180, 243, 0.1); color: #0a2349; }
+
+.action-btn.active-like { color: #0acc3a; }
+
+.action-btn.active-dislike { color: #f4212e; }
+
+.action-btn.active-retweet { color: #00ba7c; }
+
+.action-btn.danger:hover { background-color: rgba(239, 103, 112, 0.1); color: #480808; }
+
+/* ── Reply Composer ──────────────────────────── */
+
+.reply-composer {
+
+  border-bottom: 1px solid #eff3f4;
+
+  background-color: #fff;
+
+}
+
+.reply-composer-inner {
+
+  display: flex;
+
+  gap: 0.75rem;
+
+  align-items: flex-start;
+
+}
+
+.reply-input-wrap { flex: 1; }
+
+.reply-input {
+
+  width: 100%;
+
+  border: none;
+
+  outline: none;
+
+  font-size: 1rem;
+
+  resize: none;
+
+  background: transparent;
+
+  color: #0f1419;
+
+  font-family: inherit;
+
+  line-height: 1.5;
+
+  padding: 0.25rem 0;
+
+  border-bottom: 1px solid #eff3f4;
+
+}
+
+.reply-input::placeholder { color: #3d5060; }
+
+.reply-footer {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-end;
+
+  gap: 0.75rem;
+
+  margin-top: 0.5rem;
+
+}
+
+.char-count { font-size: 0.8rem; color: #3d5060; }
+
+.char-count.over { color: #f4212e; font-weight: 700; }
+
+.reply-btn {
+
+  background-color: #0a7abf;
+
+  color: #fff;
+
+  border: none;
+
+  border-radius: 9999px;
+
+  padding: 0.4rem 1rem;
+
+  font-size: 0.875rem;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s;
+
+}
+
+.reply-btn:hover:not(:disabled) { background-color: #1a8cd8; }
+
+.reply-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ── Replies Divider ─────────────────────────── */
+
+.replies-divider {
+
+  padding: 0.75rem 1rem;
+
+  border-bottom: 1px solid #eff3f4;
+
+  font-size: 0.875rem;
+
+  font-weight: 700;
+
+  color: #3d5060;
+
+}
+
+/* ── Reply Item ──────────────────────────────── */
+
+.reply-item {
+
+  display: flex;
+
+  gap: 0.75rem;
+
+  padding: 1rem;
+
+  border-bottom: 1px solid #eff3f4;
+
+  transition: background-color 0.15s;
+
+}
+
+.reply-item:hover { background-color: #f7f9f9; }
+
+.reply-avatar { flex-shrink: 0; }
+
+.reply-body { flex: 1; min-width: 0; }
+
+.reply-header {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 0.4rem;
+
+  flex-wrap: wrap;
+
+  margin-bottom: 0.25rem;
+
+}
+
+.reply-name { font-weight: 700; font-size: 0.95rem; color: #0f1419; }
+
+.reply-handle { font-size: 0.875rem; color: #3d5060; }
+
+.reply-time { font-size: 0.875rem; color: #3d5060; }
+
+.reply-text { font-size: 0.95rem; color: #0f1419; line-height: 1.5; margin-bottom: 0.5rem; }
+
+.reply-actions { display: flex; gap: 1rem; }
+
+/* ── Empty ───────────────────────────────────── */
+
+.empty-replies {
+
+  text-align: center;
+
+  padding: 2rem 1rem;
+
+  color: #3d5060;
+
+}
+
+/* ── Skeleton ───────────────────────────────── */
+
+.skeleton {
+
+  background: linear-gradient(90deg, #f0f3f4 25%, #e8ecef 50%, #f0f3f4 75%);
+
+  background-size: 200% 100%;
+
+  animation: shimmer 1.4s infinite;
+
+  display: block;
+
+}
+
+.tweet-media {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 0.5rem;
+
+  margin-top: 0.5rem;
+
+}
+
+.tweet-media-img {
+
+  max-width: 100%;
+
+  max-height: 300px;
+
+  border-radius: 12px;
+
+  border: 1px solid #eff3f4;
+
+  cursor: pointer;
+
+  object-fit: cover;
+
+}
+
+@keyframes shimmer {
+
+  0%   { background-position: 200% 0; }
+
+  100% { background-position: -200% 0; }
+
+}
+.edit-input { border: 1px solid #cfd9de; border-radius: 8px; padding: 10px; font-size: 15px; resize: vertical; }
+.tweet-save-btn { background: #0a7abf; color: #fff; border: none; border-radius: 20px; padding: 5px 16px; font-size: 13px; cursor: pointer; }
+.tweet-save-btn:disabled { opacity: 0.5; cursor: not-allowed; }

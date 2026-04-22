@@ -1,0 +1,13 @@
+.char-counter {
+    font-size: 0.875rem;
+    color: #536471;
+}
+
+.char-counter.warning {
+    color: #f4a700;
+}
+
+.char-counter.over {
+    color: #f4212e;
+    font-weight: 700;
+}

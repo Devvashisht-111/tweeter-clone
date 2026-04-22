@@ -1,0 +1,10 @@
+<div class="search-filters">
+
+    <button *ngFor="let filter of filters" class="filter-btn" [class.active]="activeFilter === filter.value"
+        (click)="setFilter(filter.value)">
+
+        {{ filter.label }}
+
+    </button>
+
+</div>

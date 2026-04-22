@@ -1,0 +1,46 @@
+<dialog class="dialog-overlay" (keydown.escape)="cancel()" aria-modal="true" open>
+
+  <div class="dialog-box" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+
+    <!-- Title -->
+
+    <div class="dialog-user" *ngIf="username">
+
+      <img *ngIf="profilePictureUrl" [src]="profilePictureUrl" class="dialog-avatar" alt="avatar" />
+
+      <div *ngIf="!profilePictureUrl" class="dialog-avatar-placeholder">{{ username[0].toUpperCase() }}</div>
+
+      <span class="dialog-username">@{{ username }}</span>
+
+    </div>
+
+    <h5 class="fw-bold mb-2">Unfollow @{{ username }}?</h5>
+
+    <p class="text-muted small mb-4">
+
+      Their tweets will no longer show up in your home timeline.
+
+    </p>
+
+
+    <!-- Buttons -->
+
+    <div class="dialog-actions">
+
+      <button class="btn-confirm" (click)="confirm()">
+
+        Unfollow
+
+      </button>
+
+      <button class="btn-cancel" (click)="cancel()">
+
+        Cancel
+
+      </button>
+
+    </div>
+
+  </div>
+
+</dialog>

@@ -1,0 +1,19 @@
+.success-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #e6f9f0;
+    border: 1px solid #00ba7c;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    color: #005c3f;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #005c3f;
+    font-size: 1rem;
+}

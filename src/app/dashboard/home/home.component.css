@@ -1,0 +1,133 @@
+.home-page { width: 100%; }
+
+/* ── Header ─────────────────────────────────── */
+
+.home-header {
+
+  position: sticky;
+
+  top: 0;
+
+  background-color: var(--bg-primary);
+
+  border-bottom: 1px solid var(--border-color);
+
+  z-index: 50;
+
+  padding: 0.75rem 1rem 0;
+
+}
+
+/* ── Tabs ───────────────────────────────────── */
+
+.home-tabs { display: flex; margin-top: 0.5rem; }
+
+.tab-btn {
+
+  flex: 1;
+
+  background: none;
+
+  border: none;
+
+  padding: 0.85rem 0;
+
+  font-size: 0.9rem;
+
+  font-weight: 500;
+
+  color: var(--text-secondary);
+
+  cursor: pointer;
+
+  position: relative;
+
+  transition: background-color 0.15s;
+
+}
+
+.tab-btn:hover { background-color: var(--bg-hover); color: var(--text-primary); }
+
+.tab-btn.active { color: var(--text-primary); font-weight: 700; }
+
+.tab-btn.active::after {
+
+  content: '';
+
+  position: absolute;
+
+  bottom: 0;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 56px;
+
+  height: 3px;
+
+  background-color: var(--accent-blue);
+
+  border-radius: 99px;
+
+}
+
+/* ── Composer Strip ──────────────────────────── */
+
+.composer-strip {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 0.85rem;
+
+  padding: 0.85rem 1rem;
+
+  cursor: pointer;
+
+  border-bottom: 1px solid var(--border-color);
+
+}
+
+.composer-strip:hover { background-color: var(--bg-hover); }
+
+.avatar-placeholder {
+
+  width: 44px;
+
+  height: 44px;
+
+  border-radius: 50%;
+
+  background-color: var(--accent-blue);
+
+  color: #fff;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-weight: 700;
+
+  font-size: 1rem;
+
+  flex-shrink: 0;
+
+}
+
+.composer-placeholder { color: var(--text-secondary); font-size: 1.1rem; }
+
+.divider {
+
+  height: 8px;
+
+  background-color: var(--bg-secondary);
+
+  border-top: 1px solid var(--border-color);
+
+  border-bottom: 1px solid var(--border-color);
+
+}

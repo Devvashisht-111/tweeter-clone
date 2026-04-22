@@ -1,0 +1,125 @@
+<div class="edit-profile">
+
+  <!-- Header -->
+
+  <div class="edit-header">
+
+    <button class="back-btn" (click)="goBack()">← Back</button>
+
+    <h6 class="fw-bold mb-0">Edit Profile</h6>
+
+    <button class="save-btn" [disabled]="isLoading" (click)="onSubmit()">
+
+      {{ isLoading ? 'Saving...' : 'Save' }}
+
+    </button>
+
+  </div>
+
+  <!-- Success / Error -->
+
+  <div *ngIf="successMessage" class="alert alert-success mx-3 mt-2 py-2">{{ successMessage }}</div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger mx-3 mt-2 py-2">{{ errorMessage }}</div>
+
+  <!-- Cover photo -->
+
+  <div class="cover-wrap">
+
+    <div class="cover-photo">
+
+      <img *ngIf="coverPhotoUrl" [src]="coverPhotoUrl" class="cover-img" alt="Cover" />
+
+      <div *ngIf="!coverPhotoUrl" class="cover-placeholder"></div>
+
+      <label class="cover-overlay">
+
+        📷
+
+        <input type="file" class="file-input" accept="image/*" (change)="onCoverPhotoChange($event)" />
+
+      </label>
+
+    </div>
+
+    <!-- Profile picture -->
+
+    <div class="profile-pic-wrap">
+
+      <img *ngIf="profilePictureUrl" [src]="profilePictureUrl" class="profile-pic" alt="Profile" />
+
+      <div *ngIf="!profilePictureUrl" class="profile-placeholder">JD</div>
+
+      <label class="pic-overlay">
+
+        📷
+
+        <input type="file" class="file-input" accept="image/*" (change)="onProfilePicChange($event)" />
+
+      </label>
+
+    </div>
+
+  </div>
+
+  <!-- Form -->
+
+  <div class="edit-form p-3" [formGroup]="form">
+
+    <div class="mb-3">
+
+      <label class="form-label fw-semibold" for="ep-firstName">First Name</label>
+
+      <input id="ep-firstName" type="text" class="form-control" formControlName="firstName"
+
+        [class.is-invalid]="form.get('firstName')!.invalid && form.get('firstName')!.touched" />
+
+      <div class="invalid-feedback">Please provide a valid first name</div>
+
+    </div>
+
+    <div class="mb-3">
+
+      <label class="form-label fw-semibold" for="ep-lastName">Last Name</label>
+
+      <input id="ep-lastName" type="text" class="form-control" formControlName="lastName" />
+
+    </div>
+
+    <div class="mb-3">
+
+      <label class="form-label fw-semibold" for="ep-bio">Bio</label>
+
+      <textarea id="ep-bio" class="form-control" formControlName="bio" rows="3" maxlength="160"></textarea>
+
+      <div class="text-end small mt-1" [class.text-danger]="bio.value?.length === 160">
+
+        {{ bio.value?.length || 0 }}/160
+
+      </div>
+
+    </div>
+
+    <div class="mb-3">
+
+      <label class="form-label fw-semibold" for="ep-location">Location</label>
+
+      <input id="ep-location" type="text" class="form-control" formControlName="location" />
+
+    </div>
+
+    <div class="mb-3">
+
+      <label class="form-label fw-semibold" for="ep-website">Website</label>
+
+      <input id="ep-website" type="text" class="form-control" formControlName="website"
+
+        [class.is-invalid]="form.get('website')!.invalid && form.get('website')!.touched" />
+
+      <div class="invalid-feedback">Must start with https://</div>
+
+    </div>
+
+  </div>
+
+</div>
